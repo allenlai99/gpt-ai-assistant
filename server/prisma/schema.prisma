@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String      @id @default(cuid())
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  email         String      @unique
+  passwordHash  String
+  name          String
+  phone         String?
+  role          String      @default("AGENT")
+  properties    Property[]
+  lands         LandParcel[]
+  clients       Client[]
+  activities    Activity[]
+  notes         Note[]
+}
+
+model Client {
+  id           String    @id @default(cuid())
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  owner        User      @relation(fields: [ownerId], references: [id])
+  ownerId      String
+  name         String
+  email        String?
+  phone        String?
+  notes        Note[]
+  activities   Activity[]
+}
+
+model Property {
+  id             String    @id @default(cuid())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  owner          User      @relation(fields: [ownerId], references: [id])
+  ownerId        String
+  title          String
+  description    String?
+  address        String
+  city           String
+  latitude       Float?
+  longitude      Float?
+  price          Int?
+  areaSqm        Float?
+  bedrooms       Int?
+  bathrooms      Int?
+  status         String    @default("DRAFT")
+  notes          Note[]
+  activities     Activity[]
+}
+
+model LandParcel {
+  id             String    @id @default(cuid())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  owner          User      @relation(fields: [ownerId], references: [id])
+  ownerId        String
+  title          String
+  description    String?
+  address        String
+  city           String
+  latitude       Float?
+  longitude      Float?
+  price          Int?
+  areaSqm        Float?
+  zoning         String?
+  status         String    @default("DRAFT")
+  notes          Note[]
+  activities     Activity[]
+}
+
+model Note {
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  content    String
+  client     Client?   @relation(fields: [clientId], references: [id])
+  clientId   String?
+  property   Property? @relation(fields: [propertyId], references: [id])
+  propertyId String?
+  land       LandParcel? @relation(fields: [landId], references: [id])
+  landId     String?
+  author     User      @relation(fields: [authorId], references: [id])
+  authorId   String
+}
+
+model Activity {
+  id          String    @id @default(cuid())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  type        String
+  title       String
+  description String?
+  dueAt       DateTime?
+  doneAt      DateTime?
+  client      Client?   @relation(fields: [clientId], references: [id])
+  clientId    String?
+  property    Property? @relation(fields: [propertyId], references: [id])
+  propertyId  String?
+  land        LandParcel? @relation(fields: [landId], references: [id])
+  landId      String?
+  owner       User      @relation(fields: [ownerId], references: [id])
+  ownerId     String
+}
