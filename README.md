@@ -1,41 +1,71 @@
-# GPT AI Assistant
+# Real Estate Agent Management System (Multi-Platform)
 
-<div align="center">
+A complete management system for real estate development and brokerage agents. It enables agents to create, edit, and manage building and land cases, and manage customers, activities, and deals. The system is multi-platform via a PWA web app and a RESTful backend.
 
-[![license](https://img.shields.io/pypi/l/ansicolortags.svg)](LICENSE) [![Release](https://img.shields.io/github/release/memochou1993/gpt-ai-assistant)](https://GitHub.com/memochou1993/gpt-ai-assistant/releases/)
+## Tech Stack
+- API: TypeScript, Express, Prisma, SQLite, Zod, JWT, Swagger
+- Web: Next.js (App Router) + TypeScript, Tailwind CSS, PWA (next-pwa)
+- Data: Prisma ORM with SQLite (dev) — can switch to Postgres/MySQL in prod
+- Workspace: npm workspaces, concurrently
 
-</div>
+## Features
+- Auth: email/password login with JWT
+- Users (agents)
+- Customers (clients)
+- Properties (buildings)
+- Land parcels (lands)
+- Basic activities and notes
+- Search, pagination, filtering (API-level)
+- Swagger API docs
+- PWA installable web app (desktop/mobile browsers)
 
-GPT AI Assistant is an application that is implemented using the OpenAI API and LINE Messaging API. Through the installation process, you can start chatting with your own AI assistant using the LINE mobile app.
+## Monorepo
+- `server`: REST API with Prisma and SQLite
+- `web`: Next.js PWA frontend
 
-## News
+## Quick Start
 
-- GPT AI Assistant v4 now support `gpt-3.5-turbo` language model. :fire:
+Prerequisites: Node.js 18+, npm 9+
 
-## Demo
+```bash
+# from repo root
+npm install
 
-<img src="/demo/labot.png" width="300"/>
+# initialize database and seed
+npm run db:setup
 
-## Documentations
+# start both api and web in dev mode
+npm run dev
+```
 
-- <a href="https://memochou1993.github.io/gpt-ai-assistant-docs/" target="_blank">中文</a>
-- <a href="https://memochou1993.github.io/gpt-ai-assistant-docs/en" target="_blank">English</a>
+Then open:
+- API: http://localhost:4000
+- Swagger docs: http://localhost:4000/docs
+- Web App: http://localhost:3000
 
-## Credits
+### Environment
+- `server/.env`:
+```
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="replace-with-a-long-random-secret"
+PORT=4000
+```
 
-- [jayer95](https://github.com/jayer95) - Debugging and testing
-- [kkdai](https://github.com/kkdai) - Idea of "sum" command
-- [Dayu0815](https://github.com/Dayu0815) - Idea of "search" command
-- [All other contributors](https://github.com/memochou1993/gpt-ai-assistant/graphs/contributors)
+### Prisma
+```bash
+npm run db:migrate   # run migrations
+npm run db:seed      # seed data
+```
 
-## Contact
+## Production Notes
+- Replace SQLite with Postgres/MySQL by updating `DATABASE_URL` and Prisma schema provider
+- Configure reverse proxy/HTTPS
+- Build static web and run API via a process manager
 
-If there is any question, please contact me at memochou1993@gmail.com. Thank you.
-
-## Changelog
-
-Detailed changes for each release are documented in the [release notes](https://github.com/memochou1993/gpt-ai-assistant/releases).
-
-## License
-
-[MIT](LICENSE)
+## Roadmap
+- Role-based access control, organization/teams
+- Advanced search and reporting
+- File storage (S3, GCS) and CDN
+- Calendar and scheduling
+- Map integration and geo search
+- Mobile app (Expo/React Native) or Desktop app (Tauri) sharing same API
